@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christmas Wishlist 🎄</title>
+<style>
+  :root {
+    --red: #b3202a;
+    --green: #1f5c3a;
+    --cream: #fbf6ee;
+    --ink: #2a2220;
+    --gold: #c9a14a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .flake {
+    position: absolute; top: -10px; color: #fff;
+    text-shadow: 0 0 2px rgba(0,0,0,.15);
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+  header {
+    position: relative; z-index: 1;
+    background: var(--green);
+    color: var(--cream);
+    text-align: center;
+    padding: 3.5rem 1.25rem 4.5rem;
+    border-bottom: 6px solid var(--gold);
+  }
+  header .tree { font-size: 3rem; }
+  header h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: .5rem 0; letter-spacing: .5px; }
+  header p { font-style: italic; opacity: .9; font-size: 1.1rem; }
+
+  main {
+    position: relative; z-index: 1;
+    max-width: 720px; margin: -2.5rem auto 3rem; padding: 0 1.25rem;
+    display: grid; gap: 1.1rem;
+  }
+  .item {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    box-shadow: 0 6px 20px rgba(42,34,32,.08);
+    border-left: 6px solid var(--red);
+    transition: transform .2s ease;
+  }
+  .item:nth-child(even) { border-left-color: var(--green); }
+  .item:hover { transform: translateY(-3px); }
+  .emoji { font-size: 2.4rem; line-height: 1; flex-shrink: 0; }
+  .item h2 { font-size: 1.35rem; margin-bottom: .35rem; }
+  .item p { line-height: 1.55; color: #5a4f4a; }
+  .item a {
+    display: inline-block; margin-top: .7rem;
+    color: var(--red); font-weight: bold; text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .item a:hover { border-bottom-color: var(--red); }
+  .tag {
+    display: inline-block; font-size: .75rem; font-family: system-ui, sans-serif;
+    text-transform: uppercase; letter-spacing: 1px;
+    background: #f3ece0; color: var(--green);
+    padding: .2rem .55rem; border-radius: 999px; margin-left: .4rem;
+    vertical-align: middle;
+  }
+  .claimed { opacity: .5; }
+  .claimed h2 { text-decoration: line-through; }
+  button.claim {
+    margin-top: .8rem; display: block;
+    font-family: system-ui, sans-serif; font-size: .85rem;
+    background: none; border: 1.5px solid var(--green); color: var(--green);
+    padding: .35rem .8rem; border-radius: 999px; cursor: pointer;
+  }
+  button.claim:hover { background: var(--green); color: #fff; }
+
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 1rem 1.25rem 3rem;
+    font-style: italic; color: #7a6d66;
+  }
+</style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <header>
+    <div class="tree">🎄</div>
+    <h1>My Christmas Wishlist</h1>
+    <p>Dear Santa (and family), here's what I'm hoping for this year</p>
+  </header>
+
+  <main>
+    <article class="item">
+      <div class="emoji">💵</div>
+      <div>
+        <h2>Money <span class="tag">Always fits</span></h2>
+        <p>Never the wrong size, never the wrong color. Cash, check, or gift card all gladly accepted.</p>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">📘</div>
+      <div>
+        <h2><em>FDR</em></h2>
+        <p>The biography of Franklin D. Roosevelt by Jean Edward Smith.</p>
+        <a href="https://www.barnesandnoble.com/w/fdr-jean-edward-smith/1100395318" target="_blank" rel="noopener">View at Barnes &amp; Noble →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">📕</div>
+      <div>
+        <h2><em>Richard Nixon: The Life</em></h2>
+        <p>The paperback biography by John A. Farrell.</p>
+        <a href="https://www.target.com/p/richard-nixon-by-john-a-farrell-paperback/-/A-53362272" target="_blank" rel="noopener">View at Target →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+    <article class="item">
+      <div class="emoji">📗</div>
+      <div>
+        <h2><em>Truman</em></h2>
+        <p>The paperback biography by David McCullough.</p>
+        <a href="https://www.target.com/p/truman-by-david-mccullough-paperback/-/A-11401818" target="_blank" rel="noopener">View at Target →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🎒</div>
+      <div>
+        <h2>Swiss Gear ScanSmart Laptop Backpack</h2>
+        <p>A laptop backpack for everyday use.</p>
+        <a href="https://www.swissgear.com/products/1900-scansmart-laptop-backpack?variant=48050575442142" target="_blank" rel="noopener">View backpack →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🧦</div>
+      <div>
+        <h2>Bombas Men's Solid Ankle Socks, 4-Pack</h2>
+        <p>Size large, mixed colors.</p>
+        <a href="https://bombas.com/products/men-s-solid-ankle-four-pack?variant=mixed&amp;size=l&amp;country=us" target="_blank" rel="noopener">Shop Bombas →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🎧</div>
+      <div>
+        <h2>Beats Solo 4 Wireless Headphones</h2>
+        <p>Bluetooth on-ear headphones in matte black.</p>
+        <a href="https://www.target.com/p/beats-solo-4-bluetooth-wireless-on-ear-headphones-matte-black/-/A-91747217" target="_blank" rel="noopener">View at Target →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🧥</div>
+      <div>
+        <h2>Patagonia Better Sweater Quarter-Zip</h2>
+        <p>Men's fleece pullover.</p>
+        <a href="https://www.patagonia.com/product/mens-better-sweater-quarter-zip-fleece-pullover/191743854705.html" target="_blank" rel="noopener">View at Patagonia →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">👟</div>
+      <div>
+        <h2>Saucony Men's Guide 19</h2>
+        <p>Running shoes.</p>
+        <a href="https://www.google.com/search?q=Saucony+Men%27s+Guide+19" target="_blank" rel="noopener">Find them →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+    <article class="item">
+      <div class="emoji">👖</div>
+      <div>
+        <h2>Dockers Easy Khakis, Slim Fit</h2>
+        <p>Men's slim fit khakis.</p>
+        <a href="https://us.dockers.com/collections/mens-easy-khakis/products/easy-khakis-slim-fit-362950006?objectId=45674890002593" target="_blank" rel="noopener">View at Dockers →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+    <article class="item">
+      <div class="emoji">👕</div>
+      <div>
+        <h2>lululemon Evolution Polo</h2>
+        <p>Men's polo, size large.</p>
+        <a href="https://shop.lululemon.com/p/evolution-polo/nvwqh0am2n?color=31382&amp;sz=L&amp;locale=en_US&amp;sl=US" target="_blank" rel="noopener">View at lululemon →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+    <article class="item">
+      <div class="emoji">🎮</div>
+      <div>
+        <h2>LEGO PlayStation</h2>
+        <p>The LEGO PlayStation set (72306).</p>
+        <a href="https://www.lego.com/en-us/product/playstation-72306" target="_blank" rel="noopener">View at LEGO →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🐉</div>
+      <div>
+        <h2>LEGO Rayquaza</h2>
+        <p>The LEGO Rayquaza set (72168).</p>
+        <a href="https://www.lego.com/en-us/product/rayquaza-72168" target="_blank" rel="noopener">View at LEGO →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🏎️</div>
+      <div>
+        <h2>LEGO Mario Kart: Mario &amp; Standard Kart</h2>
+        <p>The LEGO Mario Kart set (72037).</p>
+        <a href="https://www.lego.com/en-us/product/mario-kart-mario-standard-kart-72037" target="_blank" rel="noopener">View at LEGO →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="emoji">🏁</div>
+      <div>
+        <h2>LEGO Mario Kart: Luigi &amp; Mach 8</h2>
+        <p>The LEGO Mario Kart set (72050).</p>
+        <a href="https://www.lego.com/en-us/product/mario-kart-luigi-mach-8-72050" target="_blank" rel="noopener">View at LEGO →</a>
+        <button class="claim">I'm getting this 🎁</button>
+      </div>
+    </article>
+  </main>
+
+  <footer>Thank you, and Merry Christmas! ❤️🎅</footer>
+
+<script>
+  // Gentle snowfall
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 30; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (8 + Math.random() * 14) + 'px';
+    f.style.animationDuration = (8 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 18) + 's';
+    f.style.opacity = 0.4 + Math.random() * 0.5;
+    snow.appendChild(f);
+  }
+
+  // "I'm getting this" toggles (remembered in this browser only)
+  const KEY = 'xmas-wishlist-claimed';
+  let claimed = [];
+  try { claimed = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  document.querySelectorAll('.item').forEach((item, i) => {
+    const btn = item.querySelector('.claim');
+    const render = () => {
+      const on = claimed.includes(i);
+      item.classList.toggle('claimed', on);
+      btn.textContent = on ? 'Undo ↩' : "I'm getting this 🎁";
+    };
+    btn.addEventListener('click', () => {
+      claimed = claimed.includes(i) ? claimed.filter(x => x !== i) : [...claimed, i];
+      try { localStorage.setItem(KEY, JSON.stringify(claimed)); } catch (e) {}
+      render();
+    });
+    render();
+  });
+</script>
+</body>
+</html>
